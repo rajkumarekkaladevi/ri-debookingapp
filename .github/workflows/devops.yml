@@ -1,4 +1,4 @@
-name: Ride Booking CI
+name: Ride Booking CI/CD
 
 on:
   push:
@@ -13,23 +13,29 @@ jobs:
 
     steps:
 
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install Backend Dependencies
+      - name: Install Backend
         working-directory: backend
         run: npm install
 
-      - name: Install Frontend Dependencies
+      - name: Install Frontend
         working-directory: frontend
         run: npm install
 
-      - name: Build Frontend
+      - name: Build React
         working-directory: frontend
         run: npm run build
 
+      - name: Build Backend Image
+        run: docker build -t ride-backend ./backend
+
+      - name: Build Frontend Image
+        run: docker build -t ride-frontend ./frontend
+
+      - name: Build Nginx Image
+        run: docker build -t ride-nginx ./nginx
