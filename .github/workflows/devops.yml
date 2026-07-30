@@ -56,3 +56,14 @@ jobs:
 
       - name: Push Nginx
         run: docker push ekkaladevi/ride-nginx:latest
+      - name: Deploy to Ubuntu Server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ~/deployments/ride-booking-app
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
